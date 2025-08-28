@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inflation Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Inflation Tracker</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('calculator') }}">Inflation Calculator</a></li>
+            <li><a href="{{ url_for('news') }}">News</a></li>
+            <li><a href="{{ url_for('stats') }}">Inflation Stats       ss</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section with Image and Text -->
+    <div class="hero">
+        <img src="{{ url_for('static', filename='background.jpg') }}" alt="Inflation Background">
+        <div class="hero-text">
+            <h1>Understanding Inflation</h1>
+            <p>Track the latest inflation rates and trends.</p>
+        </div>
+    </div>
+
+    <!-- Inflation Information Section -->
+    <section class="inflation-info">
+        <h2>What is Inflation?</h2>
+        <p>
+            Inflation is the rate at which the general level of prices for goods and services rises, reducing the purchasing power of money over time.
+            It is measured using indicators like the Consumer Price Index (CPI) and the Producer Price Index (PPI).
+        </p>
+        <h3>Key Factors Affecting Inflation:</h3>
+        <ul>
+            <li><strong>Demand-Pull Inflation:</strong> When demand for goods and services exceeds supply.</li>
+            <li><strong>Cost-Push Inflation:</strong> When production costs (wages, raw materials) rise, leading to higher prices.</li>
+            <li><strong>Monetary Inflation:</strong> When excessive money supply increases inflationary pressures.</li>
+        </ul>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="contact-us">
+        <h2>Contact Us</h2>
+        <p>If you have any questions or need assistance, feel free to reach out.</p>
+        <div class="contact-details">
+            <p>Email: <a href="mailto:your-email@example.com">nachikethadiga@gmail.com</a></p>
+            <p>Phone: <a href="tel:+1234567890">+91 7892821302</a></p>
+        </div>
+    </section>
+
+</body>
+</html>

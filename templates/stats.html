@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Inflation Stats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles1.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stats-section {
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .stats-title {
+            font-size: 24px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .component-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .charts-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 40px; /* Space between sections */
+        }
+
+        .chart-container {
+            width: 45%;
+            max-width: 600px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px; /* Increased space below each chart */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .forecast-container {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .impact-container {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        /* Ensure the first graph is centered */
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto; /* Ensure central alignment */
+        }
+
+        /* Ensure there is space between each section */
+        .section {
+            margin-bottom: 60px; /* Increased space between sections */
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Inflation Tracker</div>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('calculator') }}">Inflation Calculator</a></li>
+            <li><a href="{{ url_for('news') }}">News</a></li>
+            <li><a href="{{ url_for('stats') }}" class="active">Inflation Stats</a></li>
+        </ul>
+    </nav>
+
+    <div class="stats-section">
+        <h2 class="stats-title">Recent Inflation Stats</h2>
+
+        <!-- Current Inflation Rate -->
+        <div class="section">
+            <h3 class="component-title">Current Inflation Rate: <span id="current-inflation">5.4%</span></h3>
+            <div id="inflation-trend-chart" class="chart-container">
+                <canvas id="inflationTrendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Inflation by Category -->
+        <div class="section">
+            <h3 class="component-title">Inflation Breakdown by Category</h3>
+            <div class="charts-container">
+                <div class="chart-container">
+                    <canvas id="categoryInflationChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inflation vs Wage Growth -->
+        <div class="section">
+            <h3 class="component-title">Inflation vs Wage Growth</h3>
+            <div class="charts-container">
+                <div class="chart-container">
+                    <canvas id="inflationVsWagesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inflation Forecast -->
+        <div class="section forecast-container">
+            <h3 class="component-title">Inflation Forecast (Next 5 Years)</h3>
+            <div id="forecast-chart-container">
+                <canvas id="forecastChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Impact on Consumer Goods -->
+        <div class="impact-container">
+            <h3 class="component-title">Impact of Inflation on Consumer Goods</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price in 2025</th>
+                        <th>Price in 2030</th>
+                        <th>Inflation (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gasoline (per gallon)</td>
+                        <td>$3.00</td>
+                        <td>$4.20</td>
+                        <td>40%</td>
+                    </tr>
+                    <tr>
+                        <td>Bread (per loaf)</td>
+                        <td>$1.50</td>
+                        <td>$2.00</td>
+                        <td>33%</td>
+                    </tr>
+                    <tr>
+                        <td>Milk (per gallon)</td>
+                        <td>$2.50</td>
+                        <td>$3.20</td>
+                        <td>28%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Current inflation trend (example data)
+        var inflationTrendCtx = document.getElementById('inflationTrendChart').getContext('2d');
+        var inflationTrendChart = new Chart(inflationTrendCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'], // Years
+                datasets: [{
+                    label: 'Inflation Rate (%)',
+                    data: [1.5, 3.1, 4.0, 5.4, 3.8, 5.4], // Example inflation rates
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Year'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Inflation Rate (%)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Inflation Breakdown by Category (example data)
+        var categoryInflationCtx = document.getElementById('categoryInflationChart').getContext('2d');
+        var categoryInflationChart = new Chart(categoryInflationCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Food & Beverages', 'Housing', 'Transportation', 'Healthcare', 'Education'],
+                datasets: [{
+                    label: 'Inflation Breakdown',
+                    data: [35, 25, 15, 10, 15], // Example percentage breakdown
+                    backgroundColor: ['#ff6384', '#36a2eb', '#ffcd56', '#4bc0c0', '#9966ff'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Inflation vs Wage Growth (example data)
+        var inflationVsWagesCtx = document.getElementById('inflationVsWagesChart').getContext('2d');
+        var inflationVsWagesChart = new Chart(inflationVsWagesCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'], // Years
+                datasets: [
+                    {
+                        label: 'Inflation Rate (%)',
+                        data: [1.5, 3.1, 4.0, 5.4, 3.8, 5.4], // Example inflation rates
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        fill: false,
+                        tension: 0.1
+                    },
+                    {
+                        label: 'Wage Growth (%)',
+                        data: [2.0, 2.5, 3.0, 3.5, 4.0, 4.5], // Example wage growth rates
+                        borderColor: 'rgba(255, 159, 64, 1)',
+                        fill: false,
+                        tension: 0.1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Year'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Percentage (%)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Inflation Forecast (example data)
+        var forecastCtx = document.getElementById('forecastChart').getContext('2d');
+        var forecastChart = new Chart(forecastCtx, {
+            type: 'line',
+            data: {
+                labels: ['2025', '2026', '2027', '2028', '2029'], // Years
+                datasets: [{
+                    label: 'Inflation Forecast (%)',
+                    data: [5.4, 4.8, 4.0, 3.5, 3.0], // Example forecasted inflation rates
+                    borderColor: 'rgba(153, 102, 255, 1)',
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Year'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Inflation Rate (%)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

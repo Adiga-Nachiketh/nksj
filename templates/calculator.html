@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Inflation Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles1.css') }}">
+    <!-- Include Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Centering the chart and adding spacing */
+        #inflationChart {
+            width: 800px !important; /* Force width */
+            height: 500px !important; /* Force height */
+            margin: 20px auto; /* Center the chart horizontally */
+            display: block; /* Ensures the chart is a block element for centering */
+        }
+
+        /* Ensure proper spacing between the elements */
+        form {
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Inflation Tracker</div>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('calculator') }}" class="active">Inflation Calculator</a></li>
+            <li><a href="{{ url_for('news') }}">News</a></li>
+            <li><a href="{{ url_for('stats') }}">Inflation Stats</a></li>
+        </ul>
+    </nav>
+
+    <h2>Inflation Calculator</h2>
+    <form>
+        <label>Initial Amount:</label>
+        <input type="number" id="amount" required>
+        <label>Inflation Rate (%) :</label>
+        <input type="number" id="rate" required>
+        <label>Year:</label>
+        <input type="number" id="years" required>
+        <button type="button" onclick="calculateInflation()">Calculate</button>
+    </form>
+    <h3 id="result"></h3>
+
+    <!-- Canvas element for the graph with the desired smaller size -->
+    <canvas id="inflationChart"></canvas>
+
+    <script>
+        function calculateInflation() {
+            let amount = document.getElementById('amount').value;
+            let rate = document.getElementById('rate').value;
+            let years = document.getElementById('years').value;
+            let startYear = 2025;
+            
+            // Calculate future value for each year
+            let labels = [];
+            let data = [];
+            for (let year = startYear; year <= years; year++) {
+                let inflationValue = amount * Math.pow((1 + rate / 100), (year - startYear));
+                labels.push(year);
+                data.push(inflationValue);
+            }
+
+            // Update the result text
+            let finalValue = data[data.length - 1];
+            document.getElementById('result').innerText = "Future Value in " + years + ": $" + finalValue.toFixed(2);
+
+            // Create the chart
+            var ctx = document.getElementById('inflationChart').getContext('2d');
+            var inflationChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels, // X-axis: years
+                    datasets: [{
+                        label: 'Inflation Over Time',
+                        data: data, // Y-axis: inflation values
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        fill: false,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Year'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Amount ($)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
